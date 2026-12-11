@@ -355,12 +355,11 @@ $("form").onsubmit=e=>{
   $("h-prod").value=`Mã đơn: ${id}\n${t.items.map(([i,n])=>{const p=P.find(x=>x.id==i);return `- ${p.n} x${n} = ${vnd(p.p*n)}`}).join("\n")}\nTạm tính: ${vnd(t.sub)}${t.disc?`\nGiảm giá (${t.code}): -${vnd(t.disc)}`:""}${t.gift?`\nGói quà: ${vnd(t.gift)}`:""}\nPhí ship: ${t.ship?vnd(t.ship):"Miễn phí"}\nTỔNG: ${vnd(t.total)}\nThanh toán: ${pay}\nSĐT: ${phone}${v("f-note")?"\nGhi chú: "+v("f-note"):""}`;
   sending=true;$("sendBtn").textContent="Đang gửi đơn…";$("sendBtn").disabled=true;
   const name=v("f-name"),total=vnd(t.total);
-  const done=()=>{$("formbox").innerHTML=`<div class="done">${svg("peach","#ffb7c9","done")}<h3 style="font-size:28px">Cảm ơn ${esc(name)}!</h3><p>Shop đã nhận đơn <b>${id}</b>, tổng <b>${total}</b>. Shop sẽ gọi hoặc nhắn Zalo cho bạn để xác nhận trong vòng 24 giờ.</p></div>`;cart={};save();render()};
-  e.preventDefault();
-  const f=$("form"),body=new URLSearchParams(new FormData(f)),ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
-  fetch(f.action,{method:"POST",mode:"no-cors",body,signal:ac.signal}).then(()=>{clearTimeout(to);done()}).catch(()=>{clearTimeout(to);f.target="_self";f.onsubmit=null;try{localStorage.removeItem("bonggon-cart")}catch(x){}f.submit()});
+  try{localStorage.setItem("bonggon-last",JSON.stringify({id,name,total}))}catch(x){}
 };
 chips();grid();render();
+addEventListener("pageshow",()=>{sending=false;$("sendBtn")&&($("sendBtn").disabled=false,$("sendBtn").textContent="Xác nhận đặt hàng")});
+if(location.hash=="#cam-on"){let o={};try{o=JSON.parse(localStorage.getItem("bonggon-last")||"{}")||{};localStorage.removeItem("bonggon-last")}catch(x){}cart={};save();render();$("formbox").innerHTML=`<div class="done">${svg("peach","#ffb7c9","done")}<h3 style="font-size:28px">Cảm ơn ${o.name?esc(o.name):"bạn"}!</h3><p>Shop đã nhận đơn${o.id?` <b>${esc(o.id)}</b>`:""}${o.total?`, tổng <b>${esc(o.total)}</b>`:""}. Shop sẽ gọi hoặc nhắn Zalo cho bạn để xác nhận trong vòng 24 giờ.</p></div>`;setTimeout(()=>$("dat-hang").scrollIntoView(),50)}
 }
 </script>
 </body>
