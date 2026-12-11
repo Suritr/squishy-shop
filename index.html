@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bông Gòn Squishy</title>
+<meta name="claude:search" content="Website bán squishy bằng tiếng Việt của shop Bông Gòn, với trang chủ, danh mục sản phẩm có lọc và tìm kiếm, giỏ hàng và form đặt hàng. Giá tính bằng VNĐ, màu pastel hồng, bạc hà và vàng chanh, các squishy được vẽ minh hoạ dễ thương với mặt cười. Giống một cửa hàng online nhỏ bán đồ chơi bóp mềm.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: một cửa hàng đồ chơi dễ thương, vui, mềm mại
+   IDEA kệ đồ chơi trong tiệm: squishy ngồi thành hàng, bấm vào là bóp được
+   PICTURE một kệ dài các squishy vẽ tay có mặt cười, chiếm cả bề ngang dưới tiêu đề
+   COLOUR nền hồng phấn, bạc hà và vàng chanh làm dải màu, điểm nhấn hồng dâu
+   TYPE Baloo 2 cho tiêu đề tròn trịa + Be Vietnam Pro cho chữ
+   LAYOUT tiêu đề ngang trên, kệ squishy bên dưới; điện thoại xếp dọc tiêu đề, kệ cuộn ngang, nút */
+:root{color-scheme:light dark;--bg:light-dark(#fff5f9,#22151e);--ink:light-dark(#3b1f34,#fbeaf3);--soft:light-dark(#7a5a70,#d7b9cb);--pink:light-dark(#ffd3e3,#4d2640);--mint:light-dark(#cdf3e4,#1d3a33);--lemon:light-dark(#fff0b3,#3d3520);--card:light-dark(#ffffff,#2e1e29);--line:light-dark(#f4cfdd,#4a3044);--acc:light-dark(#e2336d,#ff7aa6);--accink:light-dark(#ffffff,#22151e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2","Be Vietnam Pro",system-ui,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,64px);font-weight:800}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:999px;border:2px solid var(--acc);background:var(--acc);color:var(--accink);font-weight:700;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn:hover{filter:brightness(1.06)}
+.btn.ghost{background:transparent;color:var(--acc)}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.art:focus-visible,.q button:focus-visible,.x:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.nav{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;padding:10px max(5vw,16px);max-width:1340px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:8px;font:800 24px "Baloo 2",sans-serif;text-decoration:none;margin-right:auto}
+.logo svg{width:38px;height:38px}
+.nav nav{display:flex;gap:4px 18px;flex-wrap:wrap}
+.nav nav a{text-decoration:none;font-weight:500;padding:8px 2px}
+.nav nav a:hover{color:var(--acc)}
+.cartbtn{position:relative;min-height:44px;padding:0 16px}
+.cartbtn b{display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:12px;background:var(--accink);color:var(--acc);font-size:13px;padding:0 6px}
+.hero{background:var(--pink);padding-bottom:0}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.hero p.lead{font-size:18px;max-width:34em;color:var(--soft)}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.perks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.perk{background:var(--card);border-radius:20px;padding:14px 16px}
+.perk strong{display:block;font:800 22px "Baloo 2",sans-serif;color:var(--acc);white-space:nowrap}
+.perk span{font-size:14px;color:var(--soft)}
+.shelf{position:relative;margin-top:28px;display:flex;justify-content:space-between;align-items:flex-end;gap:6px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px}
+.shelf .art{flex:1 0 130px;max-width:230px;scroll-snap-align:center;aspect-ratio:1;background:none;border:0;padding:0}
+.plank{height:26px;background:linear-gradient(#f7b5cc,#ec9bb8);border-radius:6px 6px 0 0;margin-top:-14px;box-shadow:0 10px 0 #d98aa8}
+.art{cursor:pointer;display:block;border-radius:20px}
+.art svg{width:100%;height:100%;display:block;transform-origin:50% 90%}
+.art.sq svg{animation:sq .9s ease-out}
+@keyframes sq{0%{transform:scale(1,1)}18%{transform:scale(1.18,.72)}55%{transform:scale(.96,1.05)}100%{transform:scale(1,1)}}
+@media(prefers-reduced-motion:reduce){.art.sq svg{animation:none}html{scroll-behavior:auto}}
+.hint{font-size:14px;color:var(--soft);margin-top:10px}
+.cats{background:var(--mint)}
+.catgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:24px}
+.cat{background:var(--card);border:0;border-radius:24px;padding:14px;text-align:left;cursor:pointer;display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center}
+.cat svg{width:72px;height:72px}
+.cat b{display:block;font:600 20px "Baloo 2",sans-serif}
+.cat span{font-size:14px;color:var(--soft)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:22px 0}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.tools input,.tools select{min-height:44px;border-radius:999px;border:2px solid var(--line);background:var(--card);padding:0 16px;font-size:16px}
+.tools input{flex:1 1 200px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px}
+.card{background:var(--card);border-radius:28px;padding:12px 12px 16px;display:flex;flex-direction:column;gap:6px;border:2px solid var(--line)}
+.card .art{aspect-ratio:1.15;background:var(--bgc);border:0;width:100%;padding:8px}
+.card h3{margin-top:6px}
+.card p{font-size:14px;color:var(--soft);flex:1}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:14px;color:var(--soft)}
+.price{font:800 22px "Baloo 2",sans-serif;color:var(--ink);white-space:nowrap}
+.price s{font:500 14px "Be Vietnam Pro",sans-serif;color:var(--soft);margin-left:6px}
+.dots{white-space:nowrap}.dots i{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--line);margin-left:3px}.dots i.on{background:var(--acc)}
+.tag{position:absolute;top:12px;left:12px;background:var(--acc);color:var(--accink);font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px}
+.card .pic{position:relative}
+.card .btn{margin-top:8px}
+.empty{padding:40px;text-align:center;color:var(--soft);grid-column:1/-1}
+.order{background:var(--lemon)}
+.ordgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;margin-top:24px;align-items:start}
+.panel{background:var(--card);border-radius:28px;padding:clamp(18px,3vw,28px)}
+.line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.line svg{width:56px;height:56px}
+.line b{display:block}
+.line small{color:var(--soft);font-size:13px}
+.q{display:inline-flex;align-items:center;gap:4px;margin-top:4px}
+.q button,.x{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.q span{min-width:26px;text-align:center;font-variant-numeric:tabular-nums}
+.x{border:0;background:none;color:var(--soft);font-size:20px}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;margin-top:14px}
+.sum dd{margin:0;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum .tot{font:800 24px "Baloo 2",sans-serif}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+form{display:grid;gap:14px}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+label{display:grid;gap:6px;font-weight:500;font-size:15px}
+input,select,textarea{font-size:16px;border:2px solid var(--line);border-radius:14px;padding:11px 14px;background:var(--bg);width:100%}
+textarea{min-height:84px;resize:vertical}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}
+legend{font-weight:500;font-size:15px;margin-bottom:6px}
+.radio{display:flex;align-items:center;gap:10px;border:2px solid var(--line);border-radius:14px;padding:10px 14px;cursor:pointer;font-weight:400}
+.radio input{width:20px;height:20px;accent-color:var(--acc)}
+.err{color:var(--acc);font-size:14px;min-height:1em}
+.done{text-align:center;display:grid;gap:12px;justify-items:center}
+.done svg{width:140px;height:140px}
+.contact{background:var(--pink)}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.cgrid .panel h3{margin-bottom:6px}
+.faq details{background:var(--card);border-radius:18px;padding:14px 18px;margin-top:10px}
+.faq summary{cursor:pointer;font-weight:700}
+footer{background:var(--ink);color:var(--bg);padding:28px max(5vw,16px);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.drawer{position:fixed;inset:0;z-index:40;display:none}
+.drawer.open{display:block}
+.drawer .bg{position:absolute;inset:0;background:rgba(40,10,30,.45)}
+.drawer .box{position:absolute;right:0;top:0;bottom:0;width:min(420px,100%);background:var(--bg);padding:20px;display:flex;flex-direction:column;overflow-y:auto}
+.drawer .hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;z-index:50;transition:transform .25s;white-space:nowrap;font-weight:500}
+.toast.show{transform:translateX(-50%) translateY(0)}
+@media(max-width:900px){.hero .top,.ordgrid{grid-template-columns:minmax(0,1fr)}.catgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.cgrid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.nav nav{order:3;width:100%;justify-content:space-between}.perks{grid-template-columns:minmax(0,1fr)}.perk{display:flex;gap:12px;align-items:baseline}.shelf{justify-content:flex-start}.shelf .art{flex:0 0 42%}.catgrid{grid-template-columns:minmax(0,1fr)}.row2{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.card{border-radius:20px;padding:8px 8px 12px}.card h3{font-size:17px}.card p{display:none}.price{font-size:19px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="logo" href="#trang-chu" aria-label="Bông Gòn Squishy"><svg viewBox="0 0 200 200" id="logo"></svg>Bông Gòn</a>
+    <nav><a href="#san-pham">Sản phẩm</a><a href="#dat-hang">Đặt hàng</a><a href="#lien-he">Liên hệ</a></nav>
+    <button class="btn cartbtn" id="openCart" aria-label="Mở giỏ hàng">Giỏ hàng <b id="cnt">0</b></button>
+  </div>
+</header>
+
+<section class="band hero" id="trang-chu">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Squishy mềm như bông, bóp là vui</h1>
+        <p class="lead" style="margin-top:14px">Hơn chục bé squishy dậy chậm, thơm nhẹ, đóng hộp xinh làm quà. Giao toàn quốc, kiểm hàng rồi mới trả tiền.</p>
+        <div class="cta"><a class="btn" href="#san-pham">Xem sản phẩm</a><a class="btn ghost" href="#dat-hang">Đặt hàng ngay</a></div>
+      </div>
+      <div class="perks">
+        <div class="perk"><strong>Freeship</strong><span>đơn từ 300.000đ</span></div>
+        <div class="perk"><strong>8–12 giây</strong><span>thời gian dậy lại</span></div>
+        <div class="perk"><strong>Đổi 7 ngày</strong><span>nếu lỗi do shop</span></div>
+      </div>
+    </div>
+    <div class="shelf" id="shelf"></div>
+    <div class="plank"></div>
+    <p class="hint">Bấm thử vào một bé để bóp nhé.</p>
+  </div>
+</section>
+
+<section class="band cats">
+  <div class="wrap">
+    <h2>Chọn theo nhóm</h2>
+    <div class="catgrid" id="cats"></div>
+  </div>
+</section>
+
+<section class="band" id="san-pham">
+  <div class="wrap">
+    <h2>Tất cả squishy</h2>
+    <div class="tools">
+      <div id="chips" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+      <input id="search" type="search" placeholder="Tìm: mèo, đào, bánh bao…" aria-label="Tìm sản phẩm">
+      <select id="sort" aria-label="Sắp xếp">
+        <option value="hot">Bán chạy</option>
+        <option value="asc">Giá thấp đến cao</option>
+        <option value="desc">Giá cao đến thấp</option>
+        <option value="soft">Mềm nhất</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band order" id="dat-hang">
+  <div class="wrap">
+    <h2>Đặt hàng</h2>
+    <div class="ordgrid">
+      <div class="panel">
+        <h3>Giỏ hàng của bạn</h3>
+        <div id="lines"></div>
+        <dl class="sum" id="sum"></dl>
+        <div class="row2" style="margin-top:14px"><label for="f-code">Mã giảm giá<input id="f-code" autocomplete="off"></label><label for="f-gift">Gói quà<select id="f-gift"><option value="0">Không cần</option><option value="15000">Hộp quà + thiệp (15.000đ)</option></select></label></div>
+        <p class="note">Phí ship 25.000đ, miễn phí cho đơn từ 300.000đ. Mã giảm giá thử: <b>BONGGON10</b> (giảm 10%).</p>
+      </div>
+      <div class="panel" id="formbox">
+        <h3>Thông tin nhận hàng</h3>
+        <p class="note" style="margin:6px 0 10px">Sản phẩm trong giỏ đã được điền sẵn vào form. Bạn chỉ cần nhập tên, số điện thoại, địa chỉ rồi bấm Xác nhận đặt hàng. Muốn đổi món thì sửa giỏ trước khi điền form nhé.</p>
+        <iframe id="jf" src="https://form.jotform.com/263439028229057" title="Form đặt hàng" style="width:100%;height:1150px;border:0;margin-top:14px;border-radius:16px;background:#fff" loading="lazy"></iframe>
+        <p class="note">Mở form ở tab mới nếu không thấy: <a href="https://form.jotform.com/263439028229057">form.jotform.com/263439028229057</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="lien-he">
+  <div class="wrap">
+    <h2>Liên hệ shop</h2>
+    <div class="cgrid">
+      <div class="panel"><h3>Nhắn tin hoặc gọi</h3><p>Hotline / Zalo: <b style="white-space:nowrap">0909 555 123</b></p><p>Email: hello@bonggon.example</p><p class="note">Trả lời từ 9:00 đến 21:00 mỗi ngày.</p></div>
+      <div class="panel"><h3>Cửa hàng</h3><p>12 Đường Hoa Sữa, Phường 5, Quận 3, TP. Hồ Chí Minh</p><p class="note">Mở cửa 9:00–21:00, thứ Hai nghỉ.</p></div>
+      <div class="panel faq"><h3>Hỏi nhanh</h3>
+        <details><summary>Bao lâu thì nhận được hàng?</summary><p>Nội thành 1–2 ngày, tỉnh khác 3–5 ngày.</p></details>
+        <details><summary>Squishy có mùi không?</summary><p>Có mùi thơm nhẹ, hết dần sau vài tuần để thoáng.</p></details>
+        <details><summary>Bé nào hợp với trẻ nhỏ?</summary><p>Hợp với bé từ 3 tuổi trở lên, không cho bé cắn hoặc ngậm.</p></details>
+      </div>
+    </div>
+    <p class="note">Tên shop, địa chỉ, số điện thoại và sản phẩm trên trang là nội dung mẫu.</p>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© 2026 Bông Gòn Squishy</span><span>Mềm mại mỗi ngày</span></div></footer>
+
+<div class="drawer" id="drawer" aria-hidden="true">
+  <div class="bg" id="closeBg"></div>
+  <div class="box" role="dialog" aria-label="Giỏ hàng">
+    <div class="hd"><h2 style="font-size:30px">Giỏ hàng</h2><button class="x" id="closeCart" aria-label="Đóng">✕</button></div>
+    <div id="dlines"></div>
+    <dl class="sum" id="dsum"></dl>
+    <a class="btn" href="#dat-hang" id="goOrder" style="margin-top:18px">Tiến hành đặt hàng</a>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const P=[
+{id:"bao",n:"Bánh bao Mập Ú",c:"food",k:"bun",col:"#fff3e3",bgc:"#ffe9cf",p:69000,o:85000,s:5,hot:9,d:"Bánh bao trắng có nếp xếp trên đầu, bóp lún sâu, dậy thật chậm.",sz:"10 cm"},
+{id:"dao",n:"Đào Hồng Má Phính",c:"fruit",k:"peach",col:"#ffb7c9",bgc:"#ffe0ea",p:79000,hot:10,d:"Quả đào hồng có lá xanh, mùi đào thơm dịu.",sz:"9 cm",t:"Bán chạy"},
+{id:"meo",n:"Mèo Mochi Lười",c:"animal",k:"cat",col:"#ffe2b8",bgc:"#fff0d6",p:89000,hot:8,d:"Bé mèo nằm ườn, tai nhọn, bụng mềm như mochi.",sz:"12 cm"},
+{id:"may",n:"Mây Ngủ Gật",c:"mini",k:"cloud",col:"#dbe8ff",bgc:"#e8f0ff",p:55000,hot:6,d:"Đám mây nhỏ xinh, bỏ túi mang đi học.",sz:"7 cm"},
+{id:"dau",n:"Dâu Tây Chín Mọng",c:"fruit",k:"berry",col:"#ff8aa6",bgc:"#ffdbe4",p:65000,hot:7,d:"Dâu tây đỏ hồng điểm hạt vàng, lá xanh bạc hà.",sz:"8 cm"},
+{id:"toast",n:"Bánh Mì Nướng Bơ",c:"food",k:"toast",col:"#ffd79a",bgc:"#fff0cc",p:75000,hot:5,d:"Lát bánh mì vàng ruộm có viền nâu giòn, mặt hí hửng.",sz:"11 cm"},
+{id:"bo",n:"Bơ Sáp Tròn Vo",c:"fruit",k:"avo",col:"#bfe3a0",bgc:"#e4f5d6",p:85000,hot:6,d:"Trái bơ cắt đôi, hột nâu tròn ở giữa bóp được luôn.",sz:"11 cm"},
+{id:"gau",n:"Gấu Sữa Bông",c:"animal",k:"bear",col:"#e8c6a6",bgc:"#f6e6d6",p:95000,o:120000,hot:9,d:"Gấu nâu sữa tai tròn, cỡ lớn ôm vừa tay.",sz:"14 cm",t:"Giảm giá"},
+{id:"donut",n:"Donut Phủ Kem Dâu",c:"food",k:"donut",col:"#f0c48a",bgc:"#ffe6cf",p:59000,hot:7,d:"Donut phủ kem hồng rắc cốm màu, mềm cực.",sz:"10 cm"},
+{id:"ech",n:"Ếch Xanh Ngơ Ngác",c:"animal",k:"frog",col:"#a9e6b8",bgc:"#daf5e2",p:79000,hot:5,d:"Ếch xanh mắt lồi, bóp là mắt phồng lên.",sz:"10 cm",t:"Mới"},
+{id:"mochi",n:"Bộ 4 Mochi Mini",c:"mini",k:"mochi",col:"#e4d4ff",bgc:"#f0e8ff",p:99000,hot:8,d:"Bốn bé mochi tím, hồng, xanh, vàng, kèm hộp nhựa.",sz:"5 cm mỗi bé"},
+{id:"trung",n:"Trứng Ốp La Lười",c:"mini",k:"egg",col:"#ffffff",bgc:"#fff6d8",p:49000,hot:4,d:"Trứng ốp la lòng đỏ tròn, nhỏ gọn, rẻ mà vui.",sz:"7 cm"}
+];
+const CATS=[{id:"all",n:"Tất cả"},{id:"food",n:"Đồ ăn",k:"bun",col:"#fff3e3"},{id:"fruit",n:"Trái cây",k:"peach",col:"#ffb7c9"},{id:"animal",n:"Thú cưng",k:"cat",col:"#ffe2b8"},{id:"mini",n:"Mini bỏ túi",k:"mochi",col:"#e4d4ff"}];
+const SOFT={bao:5,dao:4,meo:5,may:3,dau:4,toast:4,bo:3,gau:5,donut:5,ech:4,mochi:3,trung:3};
+const vnd=n=>n.toLocaleString("vi-VN")+"đ";
+const $=id=>document.getElementById(id);
+const dark="#3b1f34";
+function shade(h,a){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n&255;const f=x=>Math.max(0,Math.min(255,Math.round(x*a)));return "#"+[f(r),f(g),f(b)].map(v=>v.toString(16).padStart(2,"0")).join("")}
+function face(x,y,s=1){return `<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="-30" cy="10" rx="11" ry="7" fill="#ff9fbd" opacity=".7"/><ellipse cx="30" cy="10" rx="11" ry="7" fill="#ff9fbd" opacity=".7"/><circle cx="-20" cy="0" r="6.5" fill="${dark}"/><circle cx="20" cy="0" r="6.5" fill="${dark}"/><circle cx="-18" cy="-2.5" r="2.2" fill="#fff"/><circle cx="22" cy="-2.5" r="2.2" fill="#fff"/><path d="M-7 8 Q-3.5 13 0 8 Q3.5 13 7 8" fill="none" stroke="${dark}" stroke-width="3" stroke-linecap="round"/></g>`}
+function art(k,col,uid){
+  const g=`g${uid}`,sh=shade(col,.86),hi=`<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${col}"/><stop offset="1" stop-color="${sh}"/></linearGradient></defs>`;
+  const F=`url(#${g})`,base=`<ellipse cx="100" cy="176" rx="70" ry="10" fill="${dark}" opacity=".12"/>`;
+  const shine=(x,y,rx=14,ry=8)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".55" transform="rotate(-25 ${x} ${y})"/>`;
+  const o={
+  bun:`<path d="M28 160 Q22 70 100 58 Q178 70 172 160 Q100 176 28 160Z" fill="${F}"/><path d="M80 66 Q100 50 120 66 M90 62 Q100 74 110 62" stroke="${sh}" stroke-width="5" fill="none" stroke-linecap="round"/>${shine(62,95)}${face(100,122)}`,
+  peach:`<path d="M100 60 C40 50 28 120 50 150 C70 178 130 178 150 150 C172 120 160 50 100 60Z" fill="${F}"/><path d="M100 62 Q92 100 100 128" stroke="${sh}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M100 60 Q118 30 146 40 Q130 66 100 60Z" fill="#8fd6a8"/>${shine(62,92)}${face(100,126,.9)}`,
+  cat:`<path d="M42 82 L50 40 L80 66Z M158 82 L150 40 L120 66Z" fill="${sh}"/><path d="M52 74 L56 54 L70 68Z M148 74 L144 54 L130 68Z" fill="#ffc2d3"/><rect x="28" y="60" width="144" height="108" rx="54" fill="${F}"/><path d="M150 150 Q186 150 180 118" stroke="${sh}" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M48 112 l-22 -4 M48 120 l-22 4 M152 112 l22 -4 M152 120 l22 4" stroke="${dark}" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>${shine(60,84)}${face(100,114)}`,
+  cloud:`<path d="M44 160 Q14 158 20 126 Q24 100 54 104 Q58 64 98 66 Q134 62 142 98 Q180 94 182 128 Q184 160 152 160Z" fill="${F}"/>${shine(72,88)}${face(100,128)}<path d="M150 50 l6 -12 l6 12 l12 6 l-12 6 l-6 12 l-6 -12 l-12 -6Z" fill="#ffe27a"/>`,
+  berry:`<path d="M100 172 C40 140 28 90 52 70 C70 56 88 62 100 70 C112 62 130 56 148 70 C172 90 160 140 100 172Z" fill="${F}"/><path d="M60 64 Q80 36 100 62 Q120 36 140 64 Q120 74 100 66 Q80 74 60 64Z" fill="#8fd6a8"/>${[[62,96],[138,96],[78,146],[122,146],[100,156],[60,120],[140,120]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="4.5" fill="#ffe27a"/>`).join("")}${shine(66,84)}${face(100,112,.9)}`,
+  toast:`<path d="M40 168 L40 92 Q20 84 26 62 Q36 38 100 38 Q164 38 174 62 Q180 84 160 92 L160 168Z" fill="#d79a5a"/><path d="M50 160 L50 88 Q34 82 38 66 Q46 50 100 50 Q154 50 162 66 Q166 82 150 88 L150 160Z" fill="${F}"/><rect x="74" y="64" width="40" height="22" rx="6" fill="#fff3b0" transform="rotate(-8 94 75)"/>${face(100,118)}`,
+  avo:`<path d="M100 36 C70 36 60 70 52 100 C40 150 66 176 100 176 C134 176 160 150 148 100 C140 70 130 36 100 36Z" fill="#6bb36b"/><path d="M100 48 C76 48 70 78 64 104 C54 146 74 164 100 164 C126 164 146 146 136 104 C130 78 124 48 100 48Z" fill="${F}"/><circle cx="100" cy="130" r="22" fill="#b07a4e"/><circle cx="93" cy="123" r="6" fill="#fff" opacity=".4"/>${face(100,90,.75)}`,
+  bear:`<circle cx="50" cy="66" r="24" fill="${sh}"/><circle cx="150" cy="66" r="24" fill="${sh}"/><circle cx="50" cy="66" r="12" fill="#ffc9d6"/><circle cx="150" cy="66" r="12" fill="#ffc9d6"/><ellipse cx="100" cy="114" rx="76" ry="62" fill="${F}"/><ellipse cx="100" cy="132" rx="26" ry="18" fill="#fff1e4"/><ellipse cx="100" cy="125" rx="7" ry="5" fill="${dark}"/>${shine(58,90)}<g>${face(100,108).replace(/<path[^>]*\/>/,"")}</g>`,
+  donut:`<ellipse cx="100" cy="120" rx="80" ry="56" fill="${F}"/><path d="M26 112 Q30 70 100 66 Q170 70 174 112 Q160 130 146 118 Q130 134 112 122 Q96 138 80 122 Q62 136 52 120 Q38 132 26 112Z" fill="#ff9fc0"/><ellipse cx="100" cy="98" rx="20" ry="9" fill="${sh}"/>${[[60,92,0],[78,80,40],[130,82,-30],[146,98,60],[116,112,20],[70,108,-50]].map(([x,y,r],i)=>`<rect x="${x}" y="${y}" width="10" height="4" rx="2" fill="${["#fff","#8fd6a8","#ffe27a","#a8c8ff"][i%4]}" transform="rotate(${r} ${x} ${y})"/>`).join("")}${face(100,140,.8)}`,
+  frog:`<circle cx="62" cy="70" r="26" fill="${F}"/><circle cx="138" cy="70" r="26" fill="${F}"/><ellipse cx="100" cy="128" rx="78" ry="48" fill="${F}"/><circle cx="62" cy="68" r="14" fill="#fff"/><circle cx="138" cy="68" r="14" fill="#fff"/><circle cx="64" cy="70" r="8" fill="${dark}"/><circle cx="136" cy="70" r="8" fill="${dark}"/><path d="M76 132 Q100 150 124 132" stroke="${dark}" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="54" cy="128" rx="11" ry="7" fill="#ff9fbd" opacity=".6"/><ellipse cx="146" cy="128" rx="11" ry="7" fill="#ff9fbd" opacity=".6"/>${shine(52,108)}`,
+  mochi:[["#e4d4ff",58,150,40],["#ffd3e3",142,150,40],["#cdf3e4",64,86,34],["#fff0b3",136,86,34]].map(([c,x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.78}" fill="${c}" stroke="${shade(c,.85)}" stroke-width="3"/>${face(x,y+2,r/70)}`).join(""),
+  egg:`<path d="M30 140 Q14 104 46 92 Q60 54 104 64 Q150 52 162 92 Q190 108 172 142 Q160 172 100 168 Q42 172 30 140Z" fill="#fff" stroke="#f1e7d0" stroke-width="3"/><circle cx="102" cy="116" r="40" fill="#ffd34d"/><circle cx="88" cy="100" r="10" fill="#fff" opacity=".6"/>${face(102,118,.7)}`
+  };
+  return `${hi}${base}${o[k]}`;
+}
+const svg=(k,col,uid,cls="")=>`<svg viewBox="0 0 200 200" class="${cls}" aria-hidden="true">${art(k,col,uid)}</svg>`;
+$("logo").innerHTML=art("cloud","#ffd3e3","logo");
+$("shelf").innerHTML=["dao","bao","meo","gau","ech","dau"].map(id=>{const p=P.find(x=>x.id==id);return `<button class="art" data-sq aria-label="Bóp ${p.n}">${svg(p.k,p.col,"s"+id)}</button>`}).join("");
+$("cats").innerHTML=CATS.slice(1).map(c=>`<button class="cat" data-cat="${c.id}">${svg(c.k,c.col,"c"+c.id)}<div><b>${c.n}</b><span>${P.filter(p=>p.c==c.id).length} mẫu</span></div></button>`).join("");
+let cat="all",q="",sort="hot";
+let cart={};try{cart=JSON.parse(localStorage.getItem("bonggon-cart")||"{}")||{}}catch(e){}
+try{if(!Object.keys(cart).length&&!localStorage.getItem("bonggon-seen")){cart={dao:1,bao:2};localStorage.setItem("bonggon-seen","1")}}catch(e){}
+const save=()=>{try{localStorage.setItem("bonggon-cart",JSON.stringify(cart))}catch(e){}};
+function chips(){$("chips").innerHTML=CATS.map(c=>`<button class="chip" data-chip="${c.id}" aria-pressed="${c.id==cat}">${c.n}</button>`).join("")}
+function grid(){
+  const nq=q.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d");
+  let L=P.filter(p=>(cat=="all"||p.c==cat)&&(!nq||(p.n+" "+p.d).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").includes(nq)));
+  L.sort({hot:(a,b)=>b.hot-a.hot,asc:(a,b)=>a.p-b.p,desc:(a,b)=>b.p-a.p,soft:(a,b)=>SOFT[b.id]-SOFT[a.id]}[sort]);
+  $("grid").innerHTML=L.length?L.map(p=>`<article class="card"><div class="pic"><button class="art" data-sq style="--bgc:${p.bgc}" aria-label="Bóp ${p.n}">${svg(p.k,p.col,"g"+p.id)}</button>${p.t?`<span class="tag">${p.t}</span>`:""}</div><h3>${p.n}</h3><p>${p.d} Cỡ ${p.sz}.</p><div class="meta"><span class="price">${vnd(p.p)}${p.o?`<s>${vnd(p.o)}</s>`:""}</span><span class="dots" title="Độ mềm ${SOFT[p.id]}/5">Mềm ${[1,2,3,4,5].map(i=>`<i class="${i<=SOFT[p.id]?"on":""}"></i>`).join("")}</span></div><button class="btn" data-add="${p.id}">Thêm vào giỏ</button></article>`).join(""):`<p class="empty">Không tìm thấy bé nào. Thử từ khác nhé.</p>`;
+}
+function totals(){
+  const items=Object.entries(cart).filter(([id,n])=>n>0&&P.find(p=>p.id==id));
+  const sub=items.reduce((s,[id,n])=>s+P.find(p=>p.id==id).p*n,0);
+  const code=($("f-code").value||"").trim().toUpperCase();
+  const disc=code=="BONGGON10"?Math.round(sub*.1/1000)*1000:0;
+  const gift=+$("f-gift").value;
+  const ship=sub==0||sub>=300000?0:25000;
+  return {items,sub,disc,gift,ship,code,total:sub-disc+gift+ship,count:items.reduce((s,[,n])=>s+n,0)};
+}
+function lines(t){return t.items.length?t.items.map(([id,n])=>{const p=P.find(x=>x.id==id);return `<div class="line">${svg(p.k,p.col,"l"+id+Math.random().toString(36).slice(2,6))}<div><b>${p.n}</b><small>${vnd(p.p)}</small><div class="q"><button data-dec="${id}" aria-label="Bớt">−</button><span>${n}</span><button data-inc="${id}" aria-label="Thêm">+</button></div></div><div style="text-align:right"><b style="white-space:nowrap">${vnd(p.p*n)}</b><button class="x" data-rm="${id}" aria-label="Xoá ${p.n}">✕</button></div></div>`}).join(""):`<p class="empty" style="padding:24px 0">Giỏ hàng đang trống. <a href="#san-pham">Chọn vài bé squishy</a> nhé.</p>`}
+function sum(t){if(!t.items.length)return"";const left=300000-t.sub;return `<dt>Tạm tính (${t.count} món)</dt><dd>${vnd(t.sub)}</dd>${t.disc?`<dt>Giảm giá BONGGON10</dt><dd>−${vnd(t.disc)}</dd>`:""}${t.gift?`<dt>Hộp quà + thiệp</dt><dd>${vnd(t.gift)}</dd>`:""}<dt>Phí ship${left>0?` (mua thêm ${vnd(left)} để freeship)`:""}</dt><dd>${t.ship?vnd(t.ship):"Miễn phí"}</dd><dt class="tot">Tổng cộng</dt><dd class="tot">${vnd(t.total)}</dd>`}
+function render(){const t=totals();syncForm(t);const _u=t.items.length?t.items.map(([i,n])=>{const p=P.find(x=>x.id==i);return `${p.n} x${n} = ${vnd(p.p*n)}`}).join("\n")+`\nTổng: ${vnd(t.total)}${t.disc?" (đã giảm 10%)":""}${t.gift?" (có gói quà)":""}`:"Giỏ hàng trống";$("cnt").textContent=t.count;$("lines").innerHTML=lines(t);$("dlines").innerHTML=lines(t);$("sum").innerHTML=sum(t);$("dsum").innerHTML=sum(t);$("goOrder").style.display=t.items.length?"":"none"}
+let tt;function toast(m){const e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),1800)}
+const drawer=(o)=>{$("drawer").classList.toggle("open",o);$("drawer").setAttribute("aria-hidden",!o)};
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button,a");if(!b)return;
+  if(b.dataset.sq!==undefined){b.classList.remove("sq");void b.offsetWidth;b.classList.add("sq")}
+  if(b.dataset.add){cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;save();render();toast("Đã thêm "+P.find(p=>p.id==b.dataset.add).n)}
+  if(b.dataset.inc){cart[b.dataset.inc]++;save();render()}
+  if(b.dataset.dec){cart[b.dataset.dec]--;if(cart[b.dataset.dec]<=0)delete cart[b.dataset.dec];save();render()}
+  if(b.dataset.rm){delete cart[b.dataset.rm];save();render()}
+  if(b.dataset.chip){cat=b.dataset.chip;chips();grid()}
+  if(b.dataset.cat){cat=b.dataset.cat;chips();grid();$("san-pham").scrollIntoView()}
+  if(b.id=="openCart")drawer(true);
+  if(b.id=="closeCart"||b.id=="goOrder")drawer(false);
+});
+$("closeBg").onclick=()=>drawer(false);
+document.addEventListener("keydown",e=>{if(e.key=="Escape")drawer(false)});
+$("search").oninput=e=>{q=e.target.value;grid()};
+$("sort").onchange=e=>{sort=e.target.value;grid()};
+$("f-code").oninput=render;$("f-gift").onchange=render;
+//esc
+const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lastSrc="";function syncForm(t){const base="https://form.jotform.com/263439028229057";const prod=t.items.map(([i,n])=>{const p=P.find(x=>x.id==i);return `${p.n} x${n} = ${vnd(p.p*n)}`}).join("\n");const qs=new URLSearchParams();if(prod)qs.set("sanPham",prod);if(t.items.length)qs.set("tongTien",vnd(t.total)+(t.ship?" (gồm ship "+vnd(t.ship)+")":" (freeship)"));if(t.disc)qs.set("maGiamGia",t.code);if(t.gift)qs.set("goiQua","Hộp quà + thiệp 15.000đ");const src=base+(qs.toString()?"?"+qs:"");if(src!==lastSrc){lastSrc=src;clearTimeout(syncForm.t);syncForm.t=setTimeout(()=>{$("jf").src=src},400)}}
+chips();grid();render();
+}
+</script>
+</body>
+</html>
