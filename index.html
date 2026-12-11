@@ -192,10 +192,30 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p class="note">Phí ship 25.000đ, miễn phí cho đơn từ 300.000đ. Mã giảm giá thử: <b>BONGGON10</b> (giảm 10%).</p>
       </div>
       <div class="panel" id="formbox">
-        <h3>Thông tin nhận hàng</h3>
-        <p class="note" style="margin:6px 0 10px">Sản phẩm trong giỏ đã được điền sẵn vào form. Bạn chỉ cần nhập tên, số điện thoại, địa chỉ rồi bấm Xác nhận đặt hàng. Muốn đổi món thì sửa giỏ trước khi điền form nhé.</p>
-        <iframe id="jf" src="https://form.jotform.com/263439028229057" title="Form đặt hàng" style="width:100%;height:1150px;border:0;margin-top:14px;border-radius:16px;background:#fff" loading="lazy"></iframe>
-        <p class="note">Mở form ở tab mới nếu không thấy: <a href="https://form.jotform.com/263439028229057">form.jotform.com/263439028229057</a></p>
+        <form id="form" method="post" action="https://submit.jotform.com/submit/263439028229057/" target="jfsink" accept-charset="utf-8" novalidate>
+          <input type="hidden" name="formID" value="263439028229057">
+          <input type="hidden" name="simple_spc" value="263439028229057-263439028229057">
+          <input type="hidden" name="q2_fullname0[first]" id="h-first">
+          <input type="hidden" name="q2_fullname0[last]" id="h-last">
+          <input type="hidden" name="q3_phoneNumber1[full]" id="h-phone">
+          <input type="hidden" name="q4_textarea2" id="h-addr">
+          <input type="hidden" name="q5_textarea3" id="h-prod">
+          <input type="hidden" name="q10_textarea8" id="h-note">
+          <div class="row2">
+            <label for="f-name">Họ và tên<input id="f-name" autocomplete="name" required></label>
+            <label for="f-phone">Số điện thoại<input id="f-phone" type="tel" inputmode="tel" autocomplete="tel" required></label>
+          </div>
+          <label for="f-addr">Địa chỉ nhận hàng<input id="f-addr" autocomplete="street-address" placeholder="Số nhà, đường, phường, quận, tỉnh/thành" required></label>
+          <fieldset>
+            <legend>Thanh toán</legend>
+            <label class="radio"><input type="radio" name="pay" value="Thanh toán khi nhận hàng (COD)" checked>Thanh toán khi nhận hàng (COD)</label>
+            <label class="radio"><input type="radio" name="pay" value="Chuyển khoản ngân hàng">Chuyển khoản ngân hàng</label>
+          </fieldset>
+          <label for="f-note">Ghi chú<textarea id="f-note" placeholder="Ví dụ: giao giờ hành chính, ghi lời chúc lên thiệp…"></textarea></label>
+          <p class="err" id="err" role="alert"></p>
+          <button class="btn" type="submit" id="sendBtn">Xác nhận đặt hàng</button>
+        </form>
+        <iframe name="jfsink" id="jfsink" title="" aria-hidden="true" style="display:none"></iframe>
       </div>
     </div>
   </div>
@@ -299,7 +319,7 @@ function totals(){
 }
 function lines(t){return t.items.length?t.items.map(([id,n])=>{const p=P.find(x=>x.id==id);return `<div class="line">${svg(p.k,p.col,"l"+id+Math.random().toString(36).slice(2,6))}<div><b>${p.n}</b><small>${vnd(p.p)}</small><div class="q"><button data-dec="${id}" aria-label="Bớt">−</button><span>${n}</span><button data-inc="${id}" aria-label="Thêm">+</button></div></div><div style="text-align:right"><b style="white-space:nowrap">${vnd(p.p*n)}</b><button class="x" data-rm="${id}" aria-label="Xoá ${p.n}">✕</button></div></div>`}).join(""):`<p class="empty" style="padding:24px 0">Giỏ hàng đang trống. <a href="#san-pham">Chọn vài bé squishy</a> nhé.</p>`}
 function sum(t){if(!t.items.length)return"";const left=300000-t.sub;return `<dt>Tạm tính (${t.count} món)</dt><dd>${vnd(t.sub)}</dd>${t.disc?`<dt>Giảm giá BONGGON10</dt><dd>−${vnd(t.disc)}</dd>`:""}${t.gift?`<dt>Hộp quà + thiệp</dt><dd>${vnd(t.gift)}</dd>`:""}<dt>Phí ship${left>0?` (mua thêm ${vnd(left)} để freeship)`:""}</dt><dd>${t.ship?vnd(t.ship):"Miễn phí"}</dd><dt class="tot">Tổng cộng</dt><dd class="tot">${vnd(t.total)}</dd>`}
-function render(){const t=totals();syncForm(t);const _u=t.items.length?t.items.map(([i,n])=>{const p=P.find(x=>x.id==i);return `${p.n} x${n} = ${vnd(p.p*n)}`}).join("\n")+`\nTổng: ${vnd(t.total)}${t.disc?" (đã giảm 10%)":""}${t.gift?" (có gói quà)":""}`:"Giỏ hàng trống";$("cnt").textContent=t.count;$("lines").innerHTML=lines(t);$("dlines").innerHTML=lines(t);$("sum").innerHTML=sum(t);$("dsum").innerHTML=sum(t);$("goOrder").style.display=t.items.length?"":"none"}
+function render(){const t=totals();const _u=t.items.length?t.items.map(([i,n])=>{const p=P.find(x=>x.id==i);return `${p.n} x${n} = ${vnd(p.p*n)}`}).join("\n")+`\nTổng: ${vnd(t.total)}${t.disc?" (đã giảm 10%)":""}${t.gift?" (có gói quà)":""}`:"Giỏ hàng trống";$("cnt").textContent=t.count;$("lines").innerHTML=lines(t);$("dlines").innerHTML=lines(t);$("sum").innerHTML=sum(t);$("dsum").innerHTML=sum(t);$("goOrder").style.display=t.items.length?"":"none"}
 let tt;function toast(m){const e=$("toast");e.textContent=m;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),1800)}
 const drawer=(o)=>{$("drawer").classList.toggle("open",o);$("drawer").setAttribute("aria-hidden",!o)};
 document.addEventListener("click",e=>{
@@ -319,9 +339,21 @@ document.addEventListener("keydown",e=>{if(e.key=="Escape")drawer(false)});
 $("search").oninput=e=>{q=e.target.value;grid()};
 $("sort").onchange=e=>{sort=e.target.value;grid()};
 $("f-code").oninput=render;$("f-gift").onchange=render;
-//esc
 const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let lastSrc="";function syncForm(t){const base="https://form.jotform.com/263439028229057";const prod=t.items.map(([i,n])=>{const p=P.find(x=>x.id==i);return `${p.n} x${n} = ${vnd(p.p*n)}`}).join("\n");const qs=new URLSearchParams();if(prod)qs.set("sanPham",prod);if(t.items.length)qs.set("tongTien",vnd(t.total)+(t.ship?" (gồm ship "+vnd(t.ship)+")":" (freeship)"));if(t.disc)qs.set("maGiamGia",t.code);if(t.gift)qs.set("goiQua","Hộp quà + thiệp 15.000đ");const src=base+(qs.toString()?"?"+qs:"");if(src!==lastSrc){lastSrc=src;clearTimeout(syncForm.t);syncForm.t=setTimeout(()=>{$("jf").src=src},400)}}
+let sending=false;
+$("form").onsubmit=e=>{
+  const t=totals(),v=id=>$(id).value.trim();
+  const err=!t.items.length?"Giỏ hàng đang trống.":!v("f-name")?"Vui lòng nhập họ tên.":!/^0\d{9}$/.test(v("f-phone").replace(/[\s.]/g,""))?"Số điện thoại cần 10 số, bắt đầu bằng 0.":!v("f-addr")?"Vui lòng nhập địa chỉ nhận hàng.":"";
+  $("err").textContent=err;if(err||sending){e.preventDefault();return}
+  const pay=document.querySelector("input[name=pay]:checked").value,id="BG"+Date.now().toString().slice(-6);
+  const nm=v("f-name").split(/\s+/),phone=v("f-phone").replace(/[\s.]/g,"");
+  $("h-first").value=nm.length>1?nm.slice(0,-1).join(" "):nm[0];$("h-last").value=nm.length>1?nm[nm.length-1]:"-";
+  $("h-phone").value=phone;$("h-addr").value=v("f-addr")+"\nSĐT: "+phone;$("h-note").value=v("f-note")||"-";
+  $("h-prod").value=`Mã đơn: ${id}\n${t.items.map(([i,n])=>{const p=P.find(x=>x.id==i);return `- ${p.n} x${n} = ${vnd(p.p*n)}`}).join("\n")}\nTạm tính: ${vnd(t.sub)}${t.disc?`\nGiảm giá (${t.code}): -${vnd(t.disc)}`:""}${t.gift?`\nGói quà: ${vnd(t.gift)}`:""}\nPhí ship: ${t.ship?vnd(t.ship):"Miễn phí"}\nTỔNG: ${vnd(t.total)}\nThanh toán: ${pay}\nSĐT: ${phone}${v("f-note")?"\nGhi chú: "+v("f-note"):""}`;
+  sending=true;$("sendBtn").textContent="Đang gửi đơn…";$("sendBtn").disabled=true;
+  const name=v("f-name"),total=vnd(t.total);
+  $("jfsink").onload=()=>{$("formbox").innerHTML=`<div class="done">${svg("peach","#ffb7c9","done")}<h3 style="font-size:28px">Cảm ơn ${esc(name)}!</h3><p>Shop đã nhận đơn <b>${id}</b>, tổng <b>${total}</b>. Shop sẽ gọi hoặc nhắn Zalo cho bạn để xác nhận trong vòng 24 giờ.</p></div>`;cart={};save();render()};
+};
 chips();grid();render();
 }
 </script>
