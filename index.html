@@ -346,10 +346,10 @@ const esc=s=>s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&q
 let sending=false;
 $("form").onsubmit=e=>{
   const t=totals(),v=id=>$(id).value.trim();
-  const err=!t.items.length?"Giỏ hàng đang trống.":!v("f-name")?"Vui lòng nhập họ tên.":!/^0\d{9}$/.test(v("f-phone").replace(/[\s.]/g,""))?"Số điện thoại cần 10 số, bắt đầu bằng 0.":!v("f-addr")?"Vui lòng nhập địa chỉ nhận hàng.":"";
-  $("err").textContent=err;if(err||sending){e.preventDefault();return}
+  const err=!t.items.length?"Giỏ hàng đang trống.":!v("f-name")?"Vui lòng nhập họ tên.":!/^0\d{9}$/.test(v("f-phone").replace(/[^\d+]/g,"").replace(/^\+?84/,"0"))?"Số điện thoại cần 10 số, bắt đầu bằng 0.":!v("f-addr")?"Vui lòng nhập địa chỉ nhận hàng.":"";
+  $("err").textContent=err;if(err||sending){e.preventDefault();if(err){$("err").scrollIntoView({block:"center"});toast(err)}return}
   const pay=document.querySelector("input[name=pay]:checked").value,id="BG"+Date.now().toString().slice(-6);
-  const nm=v("f-name").split(/\s+/),phone=v("f-phone").replace(/[\s.]/g,"");
+  const nm=v("f-name").split(/\s+/),phone=v("f-phone").replace(/[^\d+]/g,"").replace(/^\+?84/,"0");
   $("h-first").value=nm.length>1?nm.slice(0,-1).join(" "):nm[0];$("h-last").value=nm.length>1?nm[nm.length-1]:"-";
   $("h-phone").value=phone;$("h-addr").value=v("f-addr")+"\nSĐT: "+phone;$("h-note").value=v("f-note")||"-";$("h-total").value=vnd(t.total);$("h-pay").value=pay;$("h-gift").value=t.gift?"Hộp quà + thiệp 15.000đ":"Không cần";$("h-code").value=t.disc?t.code:"";
   $("h-prod").value=`Mã đơn: ${id}\n${t.items.map(([i,n])=>{const p=P.find(x=>x.id==i);return `- ${p.n} x${n} = ${vnd(p.p*n)}`}).join("\n")}\nTạm tính: ${vnd(t.sub)}${t.disc?`\nGiảm giá (${t.code}): -${vnd(t.disc)}`:""}${t.gift?`\nGói quà: ${vnd(t.gift)}`:""}\nPhí ship: ${t.ship?vnd(t.ship):"Miễn phí"}\nTỔNG: ${vnd(t.total)}\nThanh toán: ${pay}\nSĐT: ${phone}${v("f-note")?"\nGhi chú: "+v("f-note"):""}`;
