@@ -192,7 +192,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
         <p class="note">Phí ship 25.000đ, miễn phí cho đơn từ 300.000đ. Mã giảm giá thử: <b>BONGGON10</b> (giảm 10%).</p>
       </div>
       <div class="panel" id="formbox">
-        <form id="form" method="post" action="https://submit.jotform.com/submit/263439028229057/" target="jfsink" accept-charset="utf-8" novalidate>
+        <form id="form" method="post" action="https://submit.jotform.com/submit/263439028229057/" accept-charset="utf-8" novalidate>
           <input type="hidden" name="formID" value="263439028229057">
           <input type="hidden" name="simple_spc" value="263439028229057-263439028229057">
           <input type="hidden" name="q2_fullname0[first]" id="h-first">
@@ -219,7 +219,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <p class="err" id="err" role="alert"></p>
           <button class="btn" type="submit" id="sendBtn">Xác nhận đặt hàng</button>
         </form>
-        <iframe name="jfsink" id="jfsink" title="" aria-hidden="true" style="display:none"></iframe>
       </div>
     </div>
   </div>
@@ -356,7 +355,10 @@ $("form").onsubmit=e=>{
   $("h-prod").value=`Mã đơn: ${id}\n${t.items.map(([i,n])=>{const p=P.find(x=>x.id==i);return `- ${p.n} x${n} = ${vnd(p.p*n)}`}).join("\n")}\nTạm tính: ${vnd(t.sub)}${t.disc?`\nGiảm giá (${t.code}): -${vnd(t.disc)}`:""}${t.gift?`\nGói quà: ${vnd(t.gift)}`:""}\nPhí ship: ${t.ship?vnd(t.ship):"Miễn phí"}\nTỔNG: ${vnd(t.total)}\nThanh toán: ${pay}\nSĐT: ${phone}${v("f-note")?"\nGhi chú: "+v("f-note"):""}`;
   sending=true;$("sendBtn").textContent="Đang gửi đơn…";$("sendBtn").disabled=true;
   const name=v("f-name"),total=vnd(t.total);
-  $("jfsink").onload=()=>{$("formbox").innerHTML=`<div class="done">${svg("peach","#ffb7c9","done")}<h3 style="font-size:28px">Cảm ơn ${esc(name)}!</h3><p>Shop đã nhận đơn <b>${id}</b>, tổng <b>${total}</b>. Shop sẽ gọi hoặc nhắn Zalo cho bạn để xác nhận trong vòng 24 giờ.</p></div>`;cart={};save();render()};
+  const done=()=>{$("formbox").innerHTML=`<div class="done">${svg("peach","#ffb7c9","done")}<h3 style="font-size:28px">Cảm ơn ${esc(name)}!</h3><p>Shop đã nhận đơn <b>${id}</b>, tổng <b>${total}</b>. Shop sẽ gọi hoặc nhắn Zalo cho bạn để xác nhận trong vòng 24 giờ.</p></div>`;cart={};save();render()};
+  e.preventDefault();
+  const f=$("form"),body=new URLSearchParams(new FormData(f)),ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);
+  fetch(f.action,{method:"POST",mode:"no-cors",body,signal:ac.signal}).then(()=>{clearTimeout(to);done()}).catch(()=>{clearTimeout(to);f.target="_self";f.onsubmit=null;try{localStorage.removeItem("bonggon-cart")}catch(x){}f.submit()});
 };
 chips();grid();render();
 }
