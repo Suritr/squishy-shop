@@ -197,7 +197,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <input type="hidden" name="simple_spc" value="263439028229057-263439028229057">
           <input type="hidden" name="q2_fullname0[first]" id="h-first">
           <input type="hidden" name="q2_fullname0[last]" id="h-last">
-          <input type="hidden" name="q3_phoneNumber1[full]" id="h-phone">
+          <input type="hidden" name="q3_phone1[full]" id="h-phone">
+          <input type="hidden" name="q6_textbox4" id="h-total">
+          <input type="hidden" name="q7_radio5" id="h-pay">
+          <input type="hidden" name="q8_radio6" id="h-gift">
+          <input type="hidden" name="q9_textbox7" id="h-code">
           <input type="hidden" name="q4_textarea2" id="h-addr">
           <input type="hidden" name="q5_textarea3" id="h-prod">
           <input type="hidden" name="q10_textarea8" id="h-note">
@@ -348,7 +352,7 @@ $("form").onsubmit=e=>{
   const pay=document.querySelector("input[name=pay]:checked").value,id="BG"+Date.now().toString().slice(-6);
   const nm=v("f-name").split(/\s+/),phone=v("f-phone").replace(/[\s.]/g,"");
   $("h-first").value=nm.length>1?nm.slice(0,-1).join(" "):nm[0];$("h-last").value=nm.length>1?nm[nm.length-1]:"-";
-  $("h-phone").value=phone;$("h-addr").value=v("f-addr")+"\nSĐT: "+phone;$("h-note").value=v("f-note")||"-";
+  $("h-phone").value=phone;$("h-addr").value=v("f-addr")+"\nSĐT: "+phone;$("h-note").value=v("f-note")||"-";$("h-total").value=vnd(t.total);$("h-pay").value=pay;$("h-gift").value=t.gift?"Hộp quà + thiệp 15.000đ":"Không cần";$("h-code").value=t.disc?t.code:"";
   $("h-prod").value=`Mã đơn: ${id}\n${t.items.map(([i,n])=>{const p=P.find(x=>x.id==i);return `- ${p.n} x${n} = ${vnd(p.p*n)}`}).join("\n")}\nTạm tính: ${vnd(t.sub)}${t.disc?`\nGiảm giá (${t.code}): -${vnd(t.disc)}`:""}${t.gift?`\nGói quà: ${vnd(t.gift)}`:""}\nPhí ship: ${t.ship?vnd(t.ship):"Miễn phí"}\nTỔNG: ${vnd(t.total)}\nThanh toán: ${pay}\nSĐT: ${phone}${v("f-note")?"\nGhi chú: "+v("f-note"):""}`;
   sending=true;$("sendBtn").textContent="Đang gửi đơn…";$("sendBtn").disabled=true;
   const name=v("f-name"),total=vnd(t.total);
